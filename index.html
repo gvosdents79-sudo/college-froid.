@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Collègue froid</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d0f11">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#22272b);--ink:light-dark(#0d0f11,#eef1f3);--mut:light-dark(#4b545c,#a3adb5);--line:light-dark(#c3cad0,#343b41);--red:#e8251a;--blue:light-dark(#0b4f8a,#7fb6e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding-block:24px 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:44px;height:44px;flex:none}
+h1{font:700 32px/1.05 "Inter Tight",Inter,sans-serif;margin:0}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 0}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.trail span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut)}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 1px 0 var(--line),0 8px 24px rgb(0 0 0/.08)}
+.who{font-size:13px;font-weight:600;color:var(--blue);margin:0 0 6px}
+h2{font:600 24px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+.why{color:var(--mut);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{min-height:52px;text-align:left;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-weight:500}
+.opt:hover{border-color:var(--ink)}
+.opt:focus-visible,.bar button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.res h2{color:var(--red)}
+.res h3{font-size:15px;margin:18px 0 6px}
+.res ul{margin:0;padding-left:20px}
+.res li{margin:4px 0}
+.bar{display:flex;gap:10px;margin-top:16px}
+.bar button{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:600}
+.bar button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.note{font-size:13px;color:var(--mut);margin-top:22px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border-radius:12px;padding:4px;margin-bottom:16px}
+.tabs button{min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.score{font-weight:600;margin:0 0 10px}
+fieldset{border:0;padding:0;margin:0 0 16px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 10px;align-items:center}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+fieldset label{font-size:14px}fieldset label span{color:var(--mut);font-size:13px}
+fieldset input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+fieldset input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.big{font:700 44px/1.05 "Inter Tight",Inter,sans-serif;margin:0 0 6px;color:var(--red)}
+.bars{display:grid;gap:8px;margin:6px 0 16px}.brow{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:14px}
+.btrack{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.btrack i{display:block;height:100%;background:var(--blue)}.brow b{text-align:right;font-weight:600}
+.kv{width:100%;border-collapse:collapse;font-size:14px}.kv td{padding:7px 0;border-top:1px solid var(--line)}.kv td+td{text-align:right;font-weight:600}
+.tabs button{font-size:14px}
+
+.cnt{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.vf{grid-template-columns:1fr 1fr}
+.ibar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:500}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip{background:var(--bg);border-left:4px solid var(--blue);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.opt.rec{border-color:var(--blue)}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}.prog div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}.prog span{display:block;font-size:12px;color:var(--mut)}.prog b{font:700 18px/1.2 "Inter Tight",Inter,sans-serif}
+.spark{display:flex;align-items:flex-end;gap:4px;height:60px;border-bottom:1.5px solid var(--line)}.spark i{flex:1;max-width:26px;background:#0a8a4a;border-radius:3px 3px 0 0}.spark i.low{background:var(--red)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}
+.vals div{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.vals b{display:block;font:700 22px/1.2 "Inter Tight",Inter,sans-serif}
+.vals span{font-size:13px;color:var(--mut)}
+.obs{background:var(--bg);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+.ok{color:#0a8a4a}.ko{color:var(--red)}
+.opt.good{border-color:#0a8a4a;background:rgb(10 138 74/.1)}.opt.bad{border-color:var(--red);background:rgb(232 37 26/.08)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+<svg class="logo" viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="var(--ink)"/><g stroke="var(--bg)" stroke-width="2.4" stroke-linecap="round"><path d="M22 9v26M10.7 15.5l22.6 13M10.7 28.5l22.6-13"/></g><circle cx="22" cy="22" r="4.5" fill="var(--red)"/></svg>
+<div><h1>Collègue froid</h1><p class="sub">Une question à la fois. Toujours le pourquoi.</p></div>
+</header>
+<div class="tabs"><button id="tDep" class="on">Dépannage</button><button id="tSch">École</button><button id="tQcm">QCM</button><button id="tDim">Bilan</button></div>
+<div id="dep">
+<div class="trail" id="trail"></div>
+<div class="card" id="card"></div>
+<div class="bar"><button class="sec" id="back">Retour</button><button class="sec" id="reset">Recommencer</button></div>
+</div>
+<div id="sch" hidden>
+<div class="ibar" id="ibar"></div>
+<p class="score" id="score">Score : 0 / 0</p>
+<div class="card" id="sc"></div>
+<div class="bar"><button id="next">Nouvelle panne</button></div>
+</div>
+<div id="qcm" hidden>
+<p class="score" id="qscore">Score : 0 / 0</p>
+<div class="card" id="qc"></div>
+<div class="bar"><button id="qnext">Question suivante</button><button class="sec" id="qmenu">Thèmes</button></div>
+</div>
+<div id="dim" hidden>
+<div class="card"><p class="who">Bilan thermique de chambre froide</p><h2>Dimensionner l'installation</h2><p class="why">Méthode du cours : apports sur 24 h, divisés par le temps de marche du compresseur. Le résultat se met à jour à chaque saisie.</p><div class="bar" style="margin:0 0 14px"><button class="sec" id="dimpos">Exemple chambre positive</button><button class="sec" id="dimneg">Exemple chambre négative</button></div><div id="dimf"></div></div>
+<div class="card res" id="dimr" style="margin-top:14px"></div>
+</div>
+<p class="note">Prototype. Le mode École suit les 8 pannes types du Manuel du dépanneur de Kotza, plus des pannes de dégivrage, sur clim, chambres froides positive et négative, et PAC (lecture par Δθ, surchauffe et sous-refroidissement). Les causes et l'ordre des contrôles viennent de la littérature technique (Kotza, ABC Clim, Danfoss, ACHR News) et restent à valider sur le terrain. Toujours confirmer par les mesures, et respecter l'attestation de capacité pour toute intervention sur le fluide.</p>
+</div>
+
+<script>
+{
+const Q={
+start:{q:"Qu'est-ce qui se passe sur l'installation ?",w:"On part du symptôme, comme au téléphone. Le reste en découle.",o:[["Pas assez de froid","glace"],["Évaporateur pris en glace","deg1"],["Givre ou glace sur le compresseur ou l'aspiration","aspi"],["Givre seulement au détendeur ou au début de la batterie","sr2"],["Bruit anormal","bruit"],["Ne démarre pas","r_elec"],["Démarre et s'arrête sans arrêt (court cycle)","court"],["Fait sauter la protection ou le disjoncteur","r_disj"],["Fuite d'eau","r_eau"]]},
+aspi:{q:"Givre sur le compresseur : la surchauffe à l'aspiration est comment ?",w:"Un compresseur givré, c'est souvent du liquide qui revient. Mais une BP très basse peut aussi faire givrer l'aspiration. La surchauffe fait la différence.",o:[["Basse ou nulle","r_ouvert"],["Haute","sr2"],["Normale","glace"]]},
+bruit:{q:"Quel genre de bruit ?",w:"Le type de bruit et le moment où il arrive orientent vers le liquide, la mécanique ou la fixation.",o:[["Cognement ou claquement, surtout au démarrage","r_liquide"],["Bruit métallique continu, grincement","r_meca"],["Vibrations, tuyaux qui chantent, ventilo qui frotte","r_vib"],["Il bourdonne mais ne démarre pas","r_demarre"]]},
+glace:{q:"L'évaporateur est-il pris en glace ?",w:"Un évaporateur gelé donne une BP basse, comme un manque de fluide. Il faut l'éliminer avant de toucher au circuit.",o:[["Oui","deg1"],["Non, il est propre","simple"]]},
+simple:{q:"Filtres, ventilateurs et échangeurs : tout est bon ?",w:"Beaucoup de pannes « frigo » sont un filtre sale, un ventilo à l'arrêt ou un condenseur encrassé. On élimine le simple d'abord.",o:[["Oui, tout tourne et c'est propre","ext"],["Non, quelque chose cloche","r_air"]]},
+ext:{q:"Il fait quelle température dehors ?",w:"La HP dépend de l'air extérieur. Sur un condenseur à air, la condensation se situe à peu près 15 °C au-dessus de l'air qui entre.",o:[["Chaud (plus de 30 °C)","hpbp"],["Normal","hpbp"],["Froid (moins de 5 °C)","hpbp"]]},
+hpbp:{q:"Que donnent les manos, par rapport à la normale ?",w:"HP et BP orientent vers une famille de pannes. Surchauffe et sous-refroidissement viendront trancher.",o:[["HP et BP basses toutes les deux","sh"],["HP haute","sr"],["HP basse et BP haute (elles se rapprochent)","r_comp"],["BP basse, HP normale","sh"]]},
+sh:{q:"La surchauffe est comment ?",w:"La surchauffe dit si l'évaporateur est bien nourri. Haute : il manque du liquide. Basse : il y en a trop.",o:[["Haute","sr2"],["Basse","r_ouvert"],["Normale","r_air"]]},
+sr2:{q:"Et le sous-refroidissement ?",w:"C'est lui qui sépare le manque de fluide d'un détendeur ou d'une restriction. Bas : le fluide manque. Normal ou haut : il est là, mais bloqué.",o:[["Bas","r_fuite"],["Normal ou haut","deshy"]]},
+deshy:{q:"Le déshydrateur : écart de plus de 3 °C entre l'entrée et la sortie, buée ou givre ?",w:"Une chute de température sur un organe de la ligne liquide, c'est la signature d'une restriction à cet endroit.",o:[["Oui","r_restr"],["Non","r_ferme"]]},
+sr:{q:"HP haute : le sous-refroidissement est comment ?",w:"Trop de fluide remplit le condenseur, donc le sous-refroidissement monte. Un condenseur sale fait monter la HP sans changer le sous-refroidissement.",o:[["Haut","r_exces"],["Normal ou bas","incond"]]},
+incond:{q:"À l'arrêt, ventilos en marche forcée 5 à 10 min : la condensation est-elle plus de 2 °C au-dessus de l'air ?",w:"Machine arrêtée, le fluide doit se mettre à la température de l'air. S'il reste au-dessus, de l'air ou de l'azote est piégé dans le circuit.",o:[["Oui","r_incond"],["Non","r_cond"]]},
+court:{q:"Quelle sécurité coupe ?",w:"Le pressostat qui déclenche dit de quel côté chercher.",o:[["Pressostat BP","sh"],["Pressostat HP","sr"],["Aucune, c'est la régulation","r_regul"]]},
+deg1:{q:"Le régulateur lance-t-il bien le dégivrage ?",w:"On remonte la chaîne dans l'ordre : la commande, puis la puissance, puis les organes.",o:[["Oui, il passe en dégivrage","deg2"],["Non, ou pas assez souvent","r_param"]]},
+deg2:{q:"À la pince, les résistances consomment-elles pendant le dégivrage ?",w:"Si le dégivrage est lancé mais que rien ne chauffe, le défaut est entre le régulateur et les résistances.",o:[["Oui, elles chauffent","deg3"],["Non, ou une seule","r_res"]]},
+deg3:{q:"Y a-t-il de la glace dans le bac ou l'évacuation ?",w:"Si l'eau de fonte ne s'évacue pas, elle regèle et remonte dans la batterie.",o:[["Oui","r_evac"],["Non","r_sonde"]]}
+};
+const R={
+r_elec:{t:"Défaut électrique ou sécurité",y:"Un compresseur qui ne démarre pas, c'est d'abord l'alimentation ou une sécurité, rarement le compresseur lui-même.",v:["Tension, fusibles, disjoncteur, thermostat ou télécommande","Sécurités : pressostats HP et BP, sécurité huile, sondes. Trouver la cause avant de réarmer","Scroll : contrôleur de phase, sens de rotation","Bobinages : continuité et isolement"]},
+r_liquide:{t:"Coup de liquide ou migration",y:"Du liquide dans le compresseur ne se comprime pas : ça cogne. Il vient d'un retour liquide en marche, ou d'une migration de fluide dans le carter à l'arrêt.",v:["Surchauffe à l'aspiration (basse = retour liquide)","Résistance de carter : alimentée et chaude à l'arrêt","Bulbe et réglage du détendeur","Bouteille anti-coup de liquide si présente","Électrovanne liquide étanche à l'arrêt"]},
+r_meca:{t:"Usure mécanique ou manque d'huile",y:"Un bruit métallique continu, c'est du frottement : huile insuffisante ou pièces usées.",v:["Niveau d'huile au voyant de carter","Retour d'huile : pente des tuyauteries, séparateur","Scroll : sens de rotation (bruit et pas de pression)","Intensité par phase"]},
+r_vib:{t:"Vibrations ou fixation",y:"Souvent rien de grave côté circuit, mais une vibration finit par fissurer un tuyau et créer une fuite.",v:["Silent-blocs et fixations du compresseur","Tuyaux qui se touchent ou touchent la carrosserie","Hélices : équilibrage, frottement, palier","Panneaux et vis desserrés"]},
+r_demarre:{t:"Compresseur qui ne décolle pas",y:"Il reçoit du courant mais ne tourne pas : aide au démarrage HS, rotor bloqué ou pressions pas équilibrées.",v:["Condensateur de démarrage et de marche","Relais de démarrage","Tension au démarrage (chute de tension)","Pressions équilibrées avant redémarrage (temporisation)","Klixon ou protection interne qui coupe après quelques secondes"]},
+r_disj:{t:"Disjonction : électrique ou frigorifique",y:"Il faut séparer une cause électrique (câblage, bobinage) d'une surcharge frigorifique (HP trop haute).",v:["Isolement des bobinages au mégohmmètre","Intensité sur chaque phase, déséquilibre","Serrage des cosses, couplage étoile ou triangle","Réglage de la protection par rapport à la plaque","HP et propreté du condenseur"]},
+r_eau:{t:"Évacuation des condensats",y:"L'eau vient presque toujours de l'évacuation, pas du circuit frigorifique.",v:["Bac et tuyau bouchés, pente du tuyau","Pompe de relevage","Unité intérieure de niveau","Givre qui fond d'un coup : voir dégivrage ou manque de fluide"]},
+r_air:{t:"Problème de débit d'air ou d'échange",y:"Un échangeur qui échange mal fausse toutes les pressions. Ça se règle avant de juger le circuit.",v:["Filtres, batteries évaporateur et condenseur","Ventilateurs : rotation, hélice qui patine, condensateur","Recyclage d'air chaud autour du groupe"]},
+r_comp:{t:"Compresseur sans rendement ou vanne 4 voies",y:"Quand la HP descend et que la BP monte, le gaz repasse d'un côté à l'autre : clapets fuyards ou vanne 4 voies coincée au milieu.",v:["Intensité compresseur : faible pour la charge = il pompe peu","PAC ou réversible : position et bobine de la vanne 4 voies","Inverter : vitesse de rotation réelle","Vanne de réinjection ou gaz chauds ouverte en permanence"]},
+r_fuite:{t:"Manque de fluide : chercher la fuite",y:"BP et HP basses, surchauffe haute et sous-refroidissement bas : l'évaporateur est affamé parce que le fluide manque. Un circuit fermé ne perd pas de fluide sans fuite.",v:["Voyant liquide : bulles","Recherche de fuite avant toute recharge","Réparer, tirer au vide, recharger à la quantité prescrite","Déclarer l'intervention (fiche d'intervention)"]},
+r_restr:{t:"Restriction sur la ligne liquide",y:"Le fluide est là (sous-refroidissement normal ou haut) mais il est freiné avant le détendeur, d'où la chute de température localisée.",v:["Déshydrateur colmaté ou saturé","Électrovanne partiellement ouverte","Vanne de ligne liquide mal ouverte"]},
+r_ferme:{t:"Détendeur trop fermé ou bouché",y:"Charge correcte mais évaporateur affamé : c'est le détendeur qui ne laisse pas passer assez.",v:["Filtre ou buse du détendeur","Réglage de surchauffe","Bulbe : position, contact, charge perdue","Détendeur électronique : moteur et sonde"]},
+r_ouvert:{t:"Détendeur trop ouvert ou bulbe mal placé",y:"Surchauffe basse : trop de liquide dans l'évaporateur, avec un risque de retour liquide au compresseur.",v:["Bulbe : position et contact sur le tuyau","Réglage de surchauffe","Carter froid ou givré, bruit de coups de liquide","Débit d'air évaporateur faible"]},
+r_exces:{t:"Excès de charge",y:"HP haute avec un sous-refroidissement haut : le liquide en trop noie le condenseur.",v:["Niveau de la bouteille liquide","Comparer la charge à la plaque","Récupérer le surplus avec la station"]},
+r_incond:{t:"Incondensables dans le circuit",y:"De l'air ou de l'azote piégé occupe le condenseur et ajoute sa propre pression.",v:["Récupérer le fluide","Tirage au vide prolongé","Recharger en fluide neuf, quantité prescrite"]},
+r_cond:{t:"Condenseur qui rejette mal",y:"HP haute sans excès de charge ni incondensables : la chaleur ne sort pas assez.",v:["Propreté du condenseur","Ventilateurs, hélice, régulation pressostatique","Recyclage d'air, groupe en plein soleil","Par forte chaleur : plage de fonctionnement du constructeur"]},
+r_regul:{t:"Régulation à revoir",y:"Pas de sécurité en cause : la machine s'arrête parce qu'on lui dit de s'arrêter.",v:["Différentiel du thermostat","Position de la sonde d'ambiance","Temporisation anti-court-cycle","Compresseur surdimensionné pour le besoin"]},
+r_param:{t:"Commande du dégivrage",y:"Si le dégivrage n'est pas lancé, ou pas assez, la glace s'accumule sans qu'aucun organe soit HS.",v:["Fréquence et durée maxi des dégivrages","Température de fin de dégivrage","Horloge ou régulateur","Ouvertures de porte et humidité qui chargent la batterie"]},
+r_res:{t:"Chaîne de puissance du dégivrage",y:"Le dégivrage est lancé mais la chaleur n'arrive pas : le défaut est entre la sortie du régulateur et les résistances.",v:["Contacteur de dégivrage : bobine et contacts","Thermofusible ou sécurité thermique : continuité","Résistances : ohmmètre (infini = coupée) et isolement","Cosses et connexions"]},
+r_evac:{t:"Évacuation des condensats",y:"L'eau de fonte regèle dans le bac ou le tuyau et remonte en glace.",v:["Cordon chauffant de l'évacuation","Résistance d'égouttoir ou de bac","Pente du tuyau, siphon hors zone froide"]},
+r_sonde:{t:"Fin de dégivrage trop tôt",y:"Tout chauffe et s'évacue, mais le cycle s'arrête avant que la glace ait fondu.",v:["Sonde de fin de dégivrage : valeur ohmique et position","Consigne de fin de dégivrage","Ventilateur relancé trop tôt (temps d'égouttage)"]}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let path=[{id:'start',a:null}];
+function show(){
+ const cur=path[path.length-1].id;
+ $('trail').innerHTML=path.filter(p=>p.a).map(p=>'<span>'+esc(p.a)+'</span>').join('');
+ const r=R[cur];
+ if(r){
+  $('card').className='card res';
+  $('card').innerHTML='<p class="who">Piste probable</p><h2>'+esc(r.t)+'</h2><p class="why">'+esc(r.y)+'</p><h3>À vérifier</h3><ul>'+r.v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+ }else{
+  const q=Q[cur];
+  $('card').className='card';
+  $('card').innerHTML='<p class="who">Question '+path.length+'</p><h2>'+esc(q.q)+'</h2><p class="why">'+esc(q.w)+'</p><div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o[0])+'</button>').join('')+'</div>';
+  $('card').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=q.o[+b.dataset.i];path.push({id:o[1],a:o[0]});show()});
+ }
+ $('back').disabled=path.length<2;
+}
+const IN=[
+['Clim split','Air repris',[24,28],'Air extérieur',[20,32],18,15,'évaporation vers 7 °C, Δθ évap. environ 18 K, condensation environ 15 K au-dessus de l\'air extérieur'],
+['Chambre froide positive','Air chambre',[1,4],'Air extérieur',[15,32],10,15,'chambre +2 °C, évaporation vers −8 °C, Δθ évap. environ 10 K'],
+['Chambre froide négative','Air chambre',[-22,-18],'Air extérieur',[15,32],8,15,'chambre −20 °C, évaporation vers −28 °C, Δθ évap. environ 8 K, dégivrage électrique'],
+['PAC air-air en chaud','Air extérieur (évap.)',[-4,7],'Air intérieur (cond.)',[18,21],8,22,'mode chaud : la batterie extérieure évapore, la batterie intérieure condense, environ 22 K au-dessus de l\'air intérieur']];
+const S=[
+['dt','Détendeur trop petit',12,-4,18,9,80,['Voyant clair. Déshydrateur à la même température en entrée et en sortie.'],'Évaporateur affamé (Δθ évap grand, surchauffe haute) alors que le fluide est bien là (sous-refroidissement normal à haut) et que la ligne liquide est libre : le détendeur ne laisse pas passer assez.'],
+['mc','Manque de charge',12,-7,20,1,75,['Bulles au voyant liquide.','Refoulement très chaud, voyant qui mousse.'],'Évaporateur affamé ET sous-refroidissement quasi nul : le condenseur n\'a plus de liquide à stocker. Le fluide manque, chercher la fuite.'],
+['pd','Prédétente',12,-3,17,6,80,['Déshydrateur froid au toucher, 6 °C d\'écart entre entrée et sortie. Bulles au voyant placé après.','Électrovanne liquide givrée, vapeur au voyant juste après.'],'Sous-refroidissement correct à la sortie du condenseur, mais le liquide se vaporise sur une restriction avant le détendeur. La chute de température localise la prédétente.'],
+['ev','Évaporateur trop petit',16,-5,3,5,80,['Filtres colmatés, débit d\'air très faible sur l\'évaporateur.','Ventilateur d\'évaporateur en petite vitesse, une hélice à l\'arrêt.','Ailettes de l\'évaporateur écrasées et encrassées.'],'Δθ évaporateur très grand mais surchauffe basse : le fluide arrive, c\'est l\'échange côté air qui manque. À ne pas confondre avec un manque de charge.',[0,1,2]],
+['cp','Compresseur trop petit',-6,-8,9,4,60,['Compresseur qui tourne en continu, peu de puissance.','Compresseur chaud, intensité faible pour la charge.'],'HP basse et BP haute qui se rapprochent, Δθ petits des deux côtés, intensité faible : le compresseur ne pompe plus son débit (clapets, vitesse, réinjection).'],
+['ex','Excès de charge',-2,9,3,14,120,['Bouteille liquide pleine au voyant de niveau.','Charge ajoutée récemment sans pesée.'],'HP haute avec un sous-refroidissement très haut : le liquide en trop noie le bas du condenseur.'],
+['in','Incondensables',-2,10,6,5,118,['À l\'arrêt, ventilos forcés 10 min : condensation 6 °C au-dessus de l\'air.','Circuit ouvert récemment, tirage au vide raccourci.'],'HP haute avec un sous-refroidissement normal : ce n\'est pas la charge. Le test à l\'arrêt trahit l\'air ou l\'azote piégé.'],
+['cd','Condenseur trop petit',-3,12,6,2,125,['Ailettes du condenseur grises d\'encrassement.','Ventilateur du condenseur qui tourne lentement.','Groupe contre un mur, il reprend son propre air chaud.'],'Δθ condenseur très grand, sous-refroidissement faible, intensité haute : la chaleur ne sort pas. Encrassement, débit d\'air ou recyclage.',null,['Filtre de l\'unité intérieure encrassé.','Ventilateur intérieur bloqué en petite vitesse.']],
+['dr','Dégivrage : résistance ou chaîne de puissance HS',14,-4,3,5,80,['Batterie prise en glace sur une moitié. Pendant le dégivrage, la pince donne 0 A sur une résistance.','Dégivrage lancé au régulateur, mais aucune résistance ne chauffe : contacteur de dégivrage qui ne colle pas.'],'BP basse comme un manque de fluide, mais surchauffe basse et sous-refroidissement normal : la glace bloque l\'échange. Le défaut est dans la chaîne de dégivrage, pas dans le circuit.',[1,2]],
+['de','Dégivrage : évacuation des condensats',10,-3,4,5,85,['Glace dans le bac et dans le tuyau d\'évacuation, la glace remonte dans le bas de la batterie.','Cordon chauffant de l\'évacuation froid au toucher, eau regelée à la sortie de la chambre.'],'Les résistances chauffent, mais l\'eau de fonte ne s\'évacue pas : elle regèle et reprend la batterie par le bas. Cordon chauffant, résistance de bac ou pente du tuyau.',[2]],
+['ds','Dégivrage : fin de dégivrage trop tôt',9,-3,4,5,85,['Le dégivrage s\'arrête après 4 minutes, il reste du givre en haut de la batterie.','Sonde de fin de dégivrage décollée, posée près d\'une résistance.'],'Tout fonctionne, mais le cycle s\'arrête avant que la glace ait fondu : sonde de fin de dégivrage mal placée, mal réglée ou hors tolérance.',[1,2]],
+['dp','Dégivrage PAC défaillant',10,-3,3,5,80,['Unité extérieure en bloc de glace, la PAC ne lance jamais son cycle de dégivrage.','Le cycle démarre, mais la vanne 4 voies ne bascule pas : la batterie extérieure reste froide.'],'Le givre bloque la batterie extérieure, qui est l\'évaporateur en mode chaud. Sonde de batterie, vanne 4 voies ou carte de commande du dégivrage.',[3]]];
+let sc=0,tot=0,cur,cin,inst=-1;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const rr=a=>a[0]+Math.floor(Math.random()*(a[1]-a[0]+1));
+const j=v=>Math.round(v+(Math.random()-.5)*2);
+const fits=(s,i)=>!s[9]||s[9].includes(i);
+function instBar(){$('ibar').innerHTML=['Au hasard',...IN.map(x=>x[0])].map((t,k)=>'<button class="chip'+(inst===k-1?' on':'')+'" data-k="'+(k-1)+'">'+t+'</button>').join('');$('ibar').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{inst=+b.dataset.k;instBar();pick()})}
+function pick(){
+ cin=inst<0?Math.floor(Math.random()*IN.length):inst;const I=IN[cin];
+ const list=S.filter(s=>fits(s,cin));cur=rnd(list);
+ const k=I[5]/18,a=rr(I[2]),o=rr(I[4]);
+ const te=a-Math.max(2,j(I[5]+cur[2]*k)),tc=o+Math.max(3,j(I[6]+cur[3]));
+ const obs=cin===3&&cur[10]?cur[10]:cur[7];
+ const v=[[I[1],a+' °C'],['T° évaporation',te+' °C'],['Δθ évaporateur',(a-te)+' K'],[I[3],o+' °C'],['T° condensation',tc+' °C'],['Δθ condenseur',(tc-o)+' K'],['Surchauffe',Math.max(0,j(cur[4]))+' K'],['Sous-refroid.',Math.max(0,j(cur[5]))+' K'],['Intensité',Math.round(cur[6]+(Math.random()-.5)*6)+' % nominal']];
+ $('sc').innerHTML='<p class="who">'+I[0]+'. Repères approximatifs : '+I[7]+', surchauffe 5 à 8 K, sous-refroid. 3 à 7 K.</p><h2>Quelle panne ?</h2><div class="vals">'+v.map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div><p class="obs">'+esc(rnd(obs))+'</p><div class="opts">'+list.map(s=>'<button class="opt" data-k="'+s[0]+'">'+esc(s[1])+'</button>').join('')+'</div><div id="fb"></div>';
+ delete $('sc').dataset.done;
+ $('sc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if($('sc').dataset.done)return;$('sc').dataset.done=1;
+  const g=b.dataset.k===cur[0];tot++;if(g)sc++;
+  $('score').textContent='Score : '+sc+' / '+tot;
+  b.classList.add(g?'good':'bad');
+  $('sc').querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===cur[0])x.classList.add('good')});
+  $('fb').innerHTML='<h3 class="'+(g?'ok':'ko')+'">'+(g?'Bien vu.':'Non, c\'était : '+esc(cur[1]))+'</h3><p>'+esc(cur[8])+'</p>';
+  $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+}
+$('next').onclick=pick;
+instBar();
+
+const VF=['Vrai','Faux'];
+const TH=[
+['Mesures : Δθ, surchauffe, sous-refroidissement',[
+['Le mano HP indique la température de condensation, pas la température du gaz au refoulement.',VF,0,'Le cadran donne la saturation à la pression lue. Le gaz qui sort du compresseur est surchauffé, donc bien plus chaud.'],
+['Air extérieur 25 °C, condenseur à air normal. La condensation se situe vers :',['30 °C','40 °C','55 °C','25 °C'],1,'Ordre de grandeur courant : environ 15 K au-dessus de l\'air qui entre.'],
+['Le liquide qui sort du condenseur est normalement plus froid que la température lue au mano HP.',VF,0,'C\'est justement le sous-refroidissement.'],
+['La surchauffe se calcule avec la température de rosée à la BP.',VF,0,'La vapeur en sortie d\'évaporateur se compare à la rosée.'],
+['Le sous-refroidissement se calcule avec la température de rosée à la HP.',VF,1,'Non : avec la température de bulle. Avec un fluide à glissement, l\'erreur fausse tout le diagnostic.'],
+['Pour un fluide pur, température de bulle et de rosée sont confondues.',VF,0,'Pas de glissement : une seule température de saturation par pression.'],
+['Rosée BP −12 °C, tuyau en sortie d\'évaporateur −5 °C. Surchauffe ?',['5 K','7 K','17 K','−7 K'],1,'−5 − (−12) = 7 K.'],
+['Bulle HP 40 °C, ligne liquide 33 °C. Sous-refroidissement ?',['7 K','33 K','73 K','−7 K'],0,'40 − 33 = 7 K.'],
+['Le glissement d\'un fluide, c\'est à pression constante :',['T rosée − T bulle','T bulle − T rosée','T aspiration − T rosée','HP − BP'],0,'La rosée est au-dessus de la bulle pour un mélange zéotrope.'],
+['Une BP plus basse augmente la puissance frigorifique.',VF,1,'Plus la BP baisse, plus la vapeur aspirée est légère : le débit masse et la puissance baissent.'],
+['Une HP plus basse améliore en général le rendement de l\'installation.',VF,0,'Moins de taux de compression : moins de puissance absorbée et plus de froid, dans la limite de la HP mini du détendeur.'],
+['Un sous-refroidissement faible expose au flash-gas avant le détendeur.',VF,0,'Le liquide trop proche de la saturation se vaporise à la moindre perte de charge.']]],
+['Pannes et diagnostic',[
+['On peut conclure à un manque de charge sur une BP basse seule.',VF,1,'Jamais sur une pression isolée : il faut recouper avec surchauffe, sous-refroidissement, air et intensité.'],
+['Surchauffe haute et sous-refroidissement quasi nul. Panne type ?',['Détendeur trop petit','Manque de charge','Excès de charge','Condenseur trop petit'],1,'Évaporateur affamé et plus de liquide en réserve au condenseur.'],
+['Surchauffe haute, sous-refroidissement normal, déshydrateur à la même température entrée et sortie. Panne type ?',['Prédétente','Manque de charge','Détendeur trop petit','Évaporateur trop petit'],2,'Le fluide est là, la ligne liquide est libre : c\'est le détendeur.'],
+['Chute de température localisée sur le filtre déshydrateur. On pense à :',['Une prédétente','Des incondensables','Un excès de charge','Un compresseur trop petit'],0,'Le liquide se vaporise sur la restriction.'],
+['HP haute et sous-refroidissement très haut. Panne type ?',['Condenseur trop petit','Incondensables','Excès de charge','Détendeur trop petit'],2,'Le liquide en trop noie le bas du condenseur.'],
+['BP très basse, surchauffe basse, filtres colmatés. Panne type ?',['Manque de charge','Détendeur trop petit','Évaporateur trop petit','Prédétente'],2,'Le fluide arrive bien, c\'est l\'échange côté air qui manque.'],
+['HP basse, BP haute, intensité faible. Panne type ?',['Compresseur trop petit','Manque de charge','Évaporateur trop petit','Excès de charge'],0,'Les pressions se rapprochent : le compresseur ne pompe plus.'],
+['En marche, BP égale HP. On condamne le compresseur tout de suite.',VF,1,'D\'abord : il tourne vraiment ? Sens de rotation, vannes de service, by-pass, vanne 4 voies.'],
+['Sur une installation avec réservoir liquide, le sous-refroidissement seul suffit à juger la charge.',VF,1,'Le réservoir absorbe les variations : il faut aussi le niveau, la masse chargée et les autres mesures.'],
+['HP 18 bar abs, BP 4 bar abs. Taux de compression ?',['4,5','14','22','0,22'],0,'Taux = HP absolue / BP absolue = 18 / 4.'],
+['Avant de toucher à la charge, on vérifie les sondes et la demande de froid.',VF,0,'Une sonde fausse ou une consigne mal réglée imite très bien une panne frigorifique.']]],
+['Détendeur thermostatique',[
+['La pression du bulbe tend à ouvrir le détendeur.',VF,0,'Le bulbe chauffe, sa pression monte, le pointeau s\'ouvre.'],
+['Le ressort tend à ouvrir le détendeur.',VF,1,'Le ressort et la pression d\'évaporation tendent à fermer.'],
+['Le détendeur thermostatique régule directement la BP.',VF,1,'Il régule la surchauffe. La BP dépend aussi du compresseur et de la charge thermique.'],
+['L\'égalisation externe prend la pression :',['À l\'entrée du détendeur','À la sortie de l\'évaporateur','Au refoulement','À la bouteille liquide'],1,'Elle compense les pertes de charge dans l\'évaporateur.'],
+['Si la surchauffe augmente, le détendeur :',['Se ferme','S\'ouvre','Ne bouge pas','Se met en sécurité'],1,'Le bulbe se réchauffe, sa pression augmente : il ouvre.'],
+['Plus la surchauffe est réglée haute, mieux c\'est pour le compresseur.',VF,1,'Trop haute : évaporateur mal utilisé, perte de puissance, refoulement trop chaud.'],
+['Une BP basse prouve que le détendeur est trop fermé.',VF,1,'Elle peut venir d\'un manque de fluide, d\'une restriction, d\'un évaporateur mal ventilé.'],
+['Avant de régler un détendeur, on vérifie la charge, le filtre et le bulbe.',VF,0,'On ne règle pas un détendeur pour compenser une autre panne.'],
+['Sur de nombreux modèles, visser la tige de réglage :',['Augmente la surchauffe','Diminue la surchauffe','Augmente la HP','Ne change rien'],0,'Confirmer sur la notice, et régler par petits pas en attendant la stabilisation.']]],
+['Pressostats et régulation HP',[
+['Pressostat BP : enclenchement 2,5 bar, différentiel 1,5 bar. Arrêt à :',['4,0 bar','1,0 bar','1,5 bar','2,5 bar'],1,'Cut-out = cut-in − différentiel.'],
+['Pressostat HP : coupure 28 bar, différentiel 4 bar. Réenclenchement à :',['32 bar','24 bar','28 bar','4 bar'],1,'Cut-in = cut-out − différentiel.'],
+['Une condensation à 60 °C est un seuil de sécurité HP universel.',VF,1,'Le seuil dépend du fluide, des PS des composants et de l\'enveloppe du compresseur.'],
+['On peut shunter une sécurité le temps d\'un essai.',VF,1,'Jamais. On teste les seuils avec un moyen de pression adapté.'],
+['En pump-down, le compresseur s\'arrête parce que :',['Le thermostat le coupe directement','L\'électrovanne liquide se ferme et la BP chute','La HP monte','Le ventilo s\'arrête'],1,'Le thermostat ferme l\'électrovanne, le compresseur vide l\'évaporateur, le pressostat BP coupe.'],
+['L\'hystérésis sert surtout à :',['Augmenter la HP','Réduire les commutations','Accélérer les ventilos','Protéger le détendeur'],1,'Un écart marche/arrêt évite le battement des relais.'],
+['Par temps froid, des ventilateurs de condenseur à l\'arrêt peuvent être normaux.',VF,0,'Si la HP est sous la zone de régulation, la régulation les laisse arrêtés.'],
+['Un ventilateur de condenseur HS se compense en baissant la consigne HP.',VF,1,'On répare. Baisser la consigne masque le défaut et réduit la marge.'],
+['Étages ventilos à 12, 13 et 14 bar, hystérésis 0,8 bar. Le 2e étage s\'arrête à :',['12,2 bar','13,8 bar','12,8 bar','13 bar'],0,'13 − 0,8 = 12,2 bar.']]],
+['Sondes et transmetteurs',[
+['Une sonde NTC voit sa résistance :',['Augmenter avec la température','Diminuer avec la température','Rester fixe','Changer de signe'],1,'Coefficient de température négatif.'],
+['Une PT1000 à 0 °C vaut :',['100 Ω','1 000 Ω','10 kΩ','0 Ω'],1,'PT100 : 100 Ω à 0 °C. PT1000 : 1 000 Ω.'],
+['Deux NTC 10K sont toujours interchangeables.',VF,1,'Même valeur à 25 °C, mais un Beta différent donne une autre courbe : la température affichée sera fausse sans alarme.'],
+['Transmetteur 0 à 25 bar en 4-20 mA. À 10 bar, le signal vaut :',['8 mA','10,4 mA','12 mA','6,4 mA'],1,'4 + 16 × 10 / 25 = 10,4 mA.'],
+['Un courant de 0 mA sur une boucle 4-20 mA peut indiquer une rupture ou un défaut d\'alimentation.',VF,0,'C\'est l\'intérêt du 4 mA de départ : 0 n\'est jamais une mesure normale.'],
+['On mesure un signal 4-20 mA avec :',['Un voltmètre en parallèle','Un ampèremètre en série','Un ohmmètre','Un mégohmmètre'],1,'Dans la boucle alimentée, en série.'],
+['On contrôle une NTC à l\'ohmmètre en la laissant branchée au régulateur sous tension.',VF,1,'Sonde débranchée et hors tension, comparée à une température connue.'],
+['Un thermocouple produit :',['Une résistance variable','Quelques millivolts','Un signal 4-20 mA','Du 230 V'],1,'La tension dépend de l\'écart de température entre soudure chaude et soudure froide.']]],
+['Fluides : récupération, charge, CO₂',[
+['Un mélange zéotrope comme le R407C ou le R449A se charge en phase liquide.',VF,0,'Sinon le mélange se fractionne et sa composition change.'],
+['On peut mettre deux fluides différents dans la même bouteille de récupération.',VF,1,'Bouteille dédiée à un seul fluide, toujours.'],
+['Bouteille de 10 L, densité de référence 1,1 kg/L, remplissage autorisé 80 %. Masse maxi :',['11 kg','8,8 kg','8 kg','12,5 kg'],1,'10 × 1,1 × 0,8 = 8,8 kg, sous réserve des marquages de la bouteille.'],
+['Point critique du CO₂ :',['−56,6 °C et 5,18 bar abs','31 °C et 73,8 bar abs','0 °C et 34,9 bar abs','100 °C et 1 bar'],1,'Au-dessus, pas de condensation : on parle de gas cooler.'],
+['Point triple du CO₂ :',['−56,6 °C et 5,18 bar abs','31 °C et 73,8 bar abs','−40 °C et 10 bar abs','0 °C et 1 bar'],0,'Sous cette pression, le liquide devient de la neige carbonique.'],
+['En transcritique, on lit la température de condensation au mano HP.',VF,1,'Au-dessus du point critique, il n\'y a plus de relation pression-température de saturation.'],
+['Sur un circuit CO₂ sous vide, on commence la charge en :',['Liquide','Vapeur','Neige carbonique','Huile'],1,'Du liquide sous vide formerait de la neige carbonique dans le circuit.'],
+['La bouteille perd 30 g en 6 s. Débit ?',['5 kg/h','18 kg/h','180 kg/h','0,5 kg/h'],1,'30 / 6 = 5 g/s, × 3,6 = 18 kg/h.'],
+['Le R32 demande du matériel compatible A2L.',VF,0,'Il est légèrement inflammable.'],
+['Une petite décharge de CO₂ dans un local fermé ne pose pas de problème.',VF,1,'Risque d\'asphyxie : toujours vers l\'extérieur, loin des personnes et des points bas.']]],
+['Clim, air humide, diagramme',[
+['Sur le diagramme de l\'air humide, la courbe de saturation correspond à :',['0 % HR','50 % HR','100 % HR','Au point critique'],2,'C\'est la limite où l\'eau condense.'],
+['Refroidir de l\'air sans lui retirer d\'eau fait monter son humidité relative.',VF,0,'Jusqu\'au point de rosée, où l\'eau commence à condenser.'],
+['Débit d\'air sec 0,8 kg/s, enthalpie 50 puis 35 kJ/kg. Puissance de la batterie :',['12 kW','40 kW','68 kW','1,2 kW'],0,'0,8 × (50 − 35) = 12 kW.'],
+['Puissance totale d\'une batterie froide = sensible + latente.',VF,0,'Le latent, c\'est la déshumidification.'],
+['Sur le diagramme log P-h, la détente se trace :',['Horizontalement','Verticalement, à enthalpie constante','Sur une isentrope','Sur la courbe de saturation'],1,'h4 ≈ h3.'],
+['h1 = 400, h4 = 260 kJ/kg, débit 0,05 kg/s. Puissance frigorifique ?',['7 kW','20 kW','13 kW','0,7 kW'],0,'0,05 × (400 − 260) = 7 kW.'],
+['h1 = 410, h2 = 455, h4 = 265 kJ/kg. COP frigorifique ?',['3,2','4,2','2,2','0,3'],0,'(410 − 265) / (455 − 410) = 145 / 45 ≈ 3,2.'],
+['En mode chauffage, l\'échangeur intérieur d\'une PAC air-air devient :',['L\'évaporateur','Le condenseur','Le détendeur','Le réservoir'],1,'La vanne 4 voies inverse le cycle.'],
+['L\'EER mesure la performance en :',['Chauffage','Refroidissement','Dégivrage','Ventilation'],1,'COP en chaud, EER en froid ; SCOP et SEER sur la saison.'],
+['VRV ou VRF veut dire :',['Ventilation à rendement variable','Débit de réfrigérant variable','Vanne de régulation à vapeur','Volume de réservoir fixe'],1,'Un groupe, de nombreuses unités intérieures, un débit de fluide modulé.']]],
+['Détendeur : MOP, bulbe, électrovanne',[
+['Un détendeur MOP limite la BP au redémarrage pour protéger le moteur du compresseur.',VF,0,'Au-dessus de sa MOP, la pression du train thermostatique ne monte presque plus : le détendeur n\'ouvre pas davantage.'],
+['L\'intérêt principal d\'un détendeur MOP :',['Augmenter la puissance au démarrage','Éviter de surcharger le compresseur pendant la remise en régime','Supprimer le pompage','Remplacer le pressostat BP'],1,'Après un arrêt ou un dégivrage, la BP est très haute : sans limitation, l\'intensité s\'envole.'],
+['Le piquage d\'égalisation externe se fait en aval du bulbe.',VF,0,'Ainsi, une petite fuite par l\'égalisation ne refroidit pas le tube à l\'endroit du bulbe.'],
+['Sur un gros tube horizontal, on évite de fixer le bulbe en dessous.',VF,0,'L\'huile qui coule au fond fausse la mesure. On le place sur le côté, en bon contact et isolé.'],
+['Détendeur à égalisation interne et forte perte de charge dans l\'évaporateur. La surchauffe réelle sera :',['Plus faible que le réglage','Plus élevée que le réglage','Identique','Nulle'],1,'Le détendeur voit la pression d\'entrée, plus haute que celle de sortie : il ferme trop. D\'où l\'égalisation externe.'],
+['Un détendeur bien plus gros que l\'évaporateur fonctionne mieux.',VF,1,'Il pompe : la surchauffe oscille, avec des risques de retour liquide.'],
+['Surchauffe qui oscille sans arrêt. On pense d\'abord à :',['Un manque de charge','Un pompage : détendeur trop gros, bulbe mal placé ou réglage trop serré','Un condenseur sale','Une sonde d\'ambiance HS'],1,'Un réglage stable ne doit pas faire battre la surchauffe.'],
+['Une électrovanne peut ne pas s\'ouvrir si l\'écart de pression dépasse son différentiel maxi d\'ouverture.',VF,0,'La bobine n\'a plus la force de soulever le clapet : à vérifier au choix du modèle.'],
+['Le régulateur de pression de carter sert à :',['Maintenir la HP','Limiter la pression d\'aspiration au compresseur après un démarrage ou un dégivrage','Régler la surchauffe','Commander le dégivrage'],1,'Utile quand évaporateur et compresseur sont loin, avec un grand volume de vapeur à aspirer.']]],
+['Ligne liquide, charge, étanchéité',[
+['Une colonne montante de liquide augmente le risque de flash-gas.',VF,0,'Le liquide perd de la pression en montant : il se rapproche de la saturation.'],
+['Plus le sous-refroidissement est grand, mieux on est protégé du flash-gas.',VF,0,'Il donne une marge avant que le liquide ne se vaporise.'],
+['Une ligne liquide qui passe au soleil ou dans un local chaud favorise le flash-gas.',VF,0,'Le liquide se réchauffe et perd son sous-refroidissement.'],
+['Le voyant liquide se place en général :',['Avant le déshydrateur','Après le déshydrateur, avant le détendeur','Sur l\'aspiration','Au refoulement'],1,'Il montre l\'état du liquide qui arrive vraiment au détendeur, et révèle une restriction dans le filtre.'],
+['Des bulles au voyant prouvent toujours un manque de charge.',VF,1,'Prédétente, flash-gas, démarrage ou réservoir en transitoire peuvent aussi en donner.'],
+['Un circuit qui tient le vide plusieurs heures est forcément étanche.',VF,1,'Le vide ne teste pas la tenue en pression de service : on fait aussi l\'épreuve à l\'azote sec.'],
+['Pendant un pump-down, le fluide est stocké :',['Dans l\'évaporateur','Côté HP, condenseur ou bouteille liquide','Dans le carter','Dans le détendeur'],1,'L\'électrovanne liquide fermée, le compresseur vide la BP vers la HP.'],
+['Une bouteille liquide trop petite rend l\'installation sensible à la saison.',VF,0,'Elle ne peut plus absorber les variations : excès de charge l\'été, manque l\'hiver, selon le moment de la charge.'],
+['Le pressostat HP de sécurité est réglé :',['Au-dessus de la soupape','En dessous du tarage de la soupape','À la même valeur','N\'importe où'],1,'Il doit couper avant que la soupape ne s\'ouvre et ne rejette du fluide.'],
+['Contrôle d\'étanchéité périodique : le seuil de déclenchement se compte en :',['Kilos de fluide uniquement','Tonnes équivalent CO₂','Litres de circuit','Kilowatts frigorifiques'],1,'Masse × potentiel de réchauffement (PRG) du fluide. À vérifier selon la réglementation en vigueur.']]],
+['Froid commercial et dégivrage',[
+['Les évaporateurs de froid commercial ont des ailettes plus espacées qu\'en climatisation.',VF,0,'Pour laisser de la place au givre sans boucher le passage d\'air.'],
+['Le Δθ sur l\'air à l\'évaporateur est en général plus grand en climatisation qu\'en froid commercial.',VF,0,'En froid commercial, un faible Δθ limite la déshydratation des denrées.'],
+['Après un dégivrage en congélation, la BP de remise en régime est :',['Très basse','Très haute','Égale à la HP','Inchangée'],1,'La batterie est chaude : beaucoup de vapeur à aspirer, d\'où MOP ou régulateur de carter.'],
+['On relance les ventilateurs d\'évaporateur dès la fin du dégivrage.',VF,1,'On attend l\'égouttage et que la batterie refroidisse, sinon l\'eau est projetée et regèle.'],
+['La fin de dégivrage est en général déclenchée par :',['Le pressostat HP','La sonde de fin de dégivrage ou une durée maxi','Le thermostat d\'ambiance seul','La vanne 4 voies'],1,'La sonde sur la batterie, avec une durée de sécurité.'],
+['Le dégivrage par gaz chauds est en général plus rapide qu\'un dégivrage électrique.',VF,0,'La chaleur est apportée de l\'intérieur des tubes.'],
+['En chambre négative, l\'évacuation des condensats doit être réchauffée.',VF,0,'Cordon chauffant, sinon l\'eau regèle dans le tuyau.'],
+['Évaporateur pris en glace : sur les manos, ça peut ressembler à :',['Un excès de charge','Un manque de charge','Des incondensables','Un condenseur sale'],1,'BP basse dans les deux cas. Regarder la batterie avant de toucher au fluide.']]],
+['Ventilation et moteurs',[
+['Si la vitesse d\'un ventilateur double, la puissance absorbée est multipliée par environ :',['2','4','8','16'],2,'Lois des ventilateurs : débit × vitesse, pression × vitesse², puissance × vitesse³.'],
+['Vitesse +10 %. Le débit d\'air augmente d\'environ :',['10 %','21 %','33 %','5 %'],0,'Le débit est proportionnel à la vitesse.'],
+['Sur une poulie à plusieurs gorges, on change toutes les courroies en même temps.',VF,0,'Une courroie neuve et des usées n\'ont pas la même longueur : la charge se répartit mal.'],
+['Une courroie trop tendue use les paliers.',VF,0,'Elle charge les roulements du moteur et de la machine.'],
+['Moteur 230/400 V sur un réseau triphasé 400 V : couplage ?',['Étoile','Triangle','Indifférent','Monophasé'],0,'La plus grande tension de la plaque se branche en étoile.'],
+['Moteur 400/690 V sur un réseau triphasé 400 V : couplage ?',['Étoile','Triangle','Indifférent','Monophasé'],1,'La plus petite tension de la plaque se branche en triangle.'],
+['Inverser deux phases inverse le sens de rotation d\'un moteur triphasé.',VF,0,'Attention aux compresseurs scroll, qui ne supportent pas la rotation inverse.'],
+['Moins de débit d\'air sur un évaporateur fait augmenter le Δθ sur l\'air.',VF,0,'L\'air passe plus lentement et sort plus froid, mais la puissance baisse.'],
+['Filtre encrassé sur une clim : la BP :',['Monte','Baisse','Ne bouge pas','Égale la HP'],1,'Moins de chaleur apportée à l\'évaporateur : l\'évaporation baisse.']]]];
+TH.push(...[["Compresseurs : courts cycles, huile, capacité", [["En pump-down, le compresseur redémarre tout seul toutes les quelques minutes. Cause classique :", ["Un thermostat déréglé", "Une électrovanne liquide qui n'est pas étanche", "Un condenseur sale", "Une sonde de dégivrage HS"], 1, "Le liquide passe par l'électrovanne fermée, la BP remonte jusqu'au réenclenchement du pressostat."], ["Un relais anti-court-cycle impose un temps minimum entre deux démarrages.", ["Vrai", "Faux"], 0, "Il protège le moteur, qui chauffe beaucoup à chaque démarrage."], ["Un régulateur de capacité (by-pass de gaz chauds) sert à :", ["Augmenter la HP", "Maintenir une BP minimale quand la charge baisse", "Dégivrer l'évaporateur", "Remplacer le détendeur"], 1, "Il évite les coupures BP et les courts cycles à faible charge."], ["Injecter des gaz chauds directement à l'aspiration, sans désurchauffe, est sans risque.", ["Vrai", "Faux"], 1, "La surchauffe d'aspiration s'envole et le refoulement devient trop chaud. On injecte après le détendeur ou on désurchauffe."], ["Une double colonne montante d'aspiration sert à :", ["Diminuer le bruit", "Assurer le retour d'huile quand la puissance varie beaucoup", "Augmenter le sous-refroidissement", "Limiter la HP"], 1, "À faible charge, une seule colonne prévue pour la pleine puissance n'a plus assez de vitesse pour remonter l'huile."], ["Les tuyauteries d'aspiration horizontales ont une légère pente vers le compresseur.", ["Vrai", "Faux"], 0, "L'huile redescend naturellement vers le carter."], ["Le pressostat différentiel d'huile compare :", ["HP et BP", "Pression de refoulement de la pompe à huile et pression du carter", "Pression d'huile et pression atmosphérique", "Température et pression d'huile"], 1, "C'est l'écart qui prouve que la pompe lubrifie vraiment."], ["Le pressostat différentiel d'huile a une temporisation au démarrage.", ["Vrai", "Faux"], 0, "Le temps que la pression d'huile s'établisse. Elle se réarme en général manuellement après une coupure."], ["Clapet de refoulement cassé sur un compresseur à piston : on observe plutôt :", ["HP haute, BP basse", "HP basse, BP haute, compresseur chaud", "HP et BP normales", "Surchauffe nulle"], 1, "Le gaz chaud repasse côté aspiration : le compresseur pompe à vide et chauffe."]]], ["Régulation des condenseurs et temps froid", [["On régule un condenseur à air surtout pour :", ["Gagner en bruit", "Éviter une HP trop basse en hiver", "Augmenter la HP l'été", "Réduire le sous-refroidissement"], 1, "Sans assez de différence de pression, le détendeur alimente mal l'évaporateur."], ["Une vanne de régulation HP (par noyage) baisse la surface utile du condenseur en le remplissant de liquide.", ["Vrai", "Faux"], 0, "Le liquide qui reste dans le condenseur réduit la surface de condensation, la HP remonte."], ["Avec une régulation par noyage du condenseur, la bouteille liquide doit pouvoir stocker davantage de fluide.", ["Vrai", "Faux"], 0, "L'été, le fluide qui noyait le condenseur l'hiver doit trouver sa place."], ["Par grand froid, coupures BP répétées au démarrage. Cause classique :", ["Excès de charge", "HP trop faible et fluide migré vers le condenseur", "Condenseur sale", "Détendeur trop ouvert"], 1, "Le fluide s'est accumulé dans le condenseur froid à l'arrêt : l'évaporateur démarre affamé."], ["Arrêter les ventilateurs du condenseur par étages est un moyen de réguler la HP.", ["Vrai", "Faux"], 0, "Avec pressostats ou variateur de vitesse, selon la HP."], ["Une vanne à eau pressostatique sur un condenseur à eau s'ouvre davantage quand :", ["La HP baisse", "La HP monte", "La BP monte", "Le compresseur s'arrête"], 1, "Plus d'eau pour évacuer plus de chaleur et faire redescendre la HP."], ["Un dry-cooler refroidit l'eau sans évaporation, donc jamais en dessous de la température de l'air.", ["Vrai", "Faux"], 0, "C'est un échangeur sec, contrairement à une tour ouverte."], ["Une tour de refroidissement ouverte peut refroidir l'eau vers :", ["La température sèche de l'air", "La température humide de l'air", "0 °C quel que soit le temps", "La température de condensation"], 1, "L'évaporation d'une partie de l'eau permet de descendre sous la température sèche."]]], ["Clim réversible, Inverter, détendeurs", [["Vanne 4 voies bloquée en position intermédiaire : on observe :", ["HP très haute", "HP et BP presque égales", "BP très basse", "Surchauffe nulle"], 1, "Le refoulement communique avec l'aspiration."], ["Une vanne 4 voies a besoin d'un écart de pression minimum pour basculer.", ["Vrai", "Faux"], 0, "Le tiroir est poussé par la différence HP-BP via le pilote."], ["Le déshydrateur d'une PAC réversible est :", ["Unidirectionnel", "Bidirectionnel", "Inutile", "Sur l'aspiration seulement"], 1, "Le liquide le traverse dans les deux sens selon le mode."], ["Un compresseur Inverter change de vitesse grâce à :", ["Un démarrage étoile-triangle", "Une variation de fréquence", "Un régulateur de capacité", "Un condensateur"], 1, "L'électronique fabrique une fréquence variable pour le moteur."], ["Un détendeur électronique pas-à-pas est piloté par :", ["Un bulbe", "Un régulateur avec une sonde de température et un capteur de pression", "Le pressostat HP", "Un capillaire"], 1, "Le régulateur calcule la surchauffe et ouvre par pas."], ["Une machine à capillaire est sensible à la charge : on la charge précisément au poids.", ["Vrai", "Faux"], 0, "Pas de bouteille liquide pour absorber un écart."], ["Une installation à capillaire a toujours une bouteille liquide.", ["Vrai", "Faux"], 1, "Au contraire, la charge est juste et fixe."], ["Un détendeur pressostatique (automatique) maintient :", ["Une surchauffe constante", "Une BP constante", "Une HP constante", "Un débit constant"], 1, "Il ne tient pas compte de la charge thermique : risque de noyer l'évaporateur à faible charge."], ["Un VRV 3 tubes peut produire du froid et du chaud en même temps.", ["Vrai", "Faux"], 0, "Avec récupération de chaleur entre unités."], ["Un compresseur scroll supporte sans problème de tourner à l'envers.", ["Vrai", "Faux"], 1, "Bruit, pas de pression et usure : vérifier l'ordre des phases."]]], ["Électricité frigorifique", [["Compresseur monophasé : C–R = 2 Ω, C–S = 5 Ω. Entre S et R on mesure :", ["3 Ω", "7 Ω", "10 Ω", "2,5 Ω"], 1, "Les deux enroulements sont en série entre S et R : 2 + 5 = 7 Ω."], ["Sur un compresseur monophasé, la résistance la plus faible est celle de l'enroulement :", ["De démarrage", "De marche", "Les deux sont égales", "Du klixon"], 1, "L'enroulement de marche, en fil plus gros, a la plus faible résistance."], ["Un condensateur de démarrage reste en service en permanence.", ["Vrai", "Faux"], 1, "Il est retiré par le relais après le démarrage. C'est le condensateur permanent qui reste en circuit."], ["Voltmètre aux bornes d'un contact, circuit alimenté : 230 V. Le contact est :", ["Fermé", "Ouvert", "En court-circuit", "Impossible à dire"], 1, "Un contact fermé a presque 0 V à ses bornes. Ouvert, il a toute la tension."], ["On mesure une résistance à l'ohmmètre hors tension.", ["Vrai", "Faux"], 0, "Sous tension, la mesure est fausse et l'appareil peut griller."], ["Un démarrage étoile-triangle divise le courant de démarrage par environ :", ["1,5", "3", "10", "Il ne le change pas"], 1, "Et le couple de démarrage aussi : réservé aux démarrages peu chargés."], ["Un démarrage Part Winding alimente d'abord une partie des enroulements.", ["Vrai", "Faux"], 0, "Puis la seconde partie après une courte temporisation."], ["Un fusible en bon état, sonné hors tension, affiche :", ["Une résistance infinie", "Presque 0 Ω", "230 V", "10 kΩ"], 1, "Infini : le fusible est fondu."], ["Un moteur Dahlander à 2 vitesses n'a qu'un seul enroulement, couplé différemment selon la vitesse.", ["Vrai", "Faux"], 0, "Rapport de vitesses de 1 à 2."]]], ["Eau glacée et hydraulique", [["Le débit dans un réseau double. Les pertes de charge sont multipliées par environ :", ["2", "4", "8", "1"], 1, "Elles varient comme le carré du débit."], ["Hauteur d'eau au-dessus du vase : 15 m. Pression de gonflage du vase, ordre de grandeur :", ["0,5 bar", "1,7 bar", "5 bar", "15 bar"], 1, "Environ 1,5 bar de pression statique, plus une petite marge. Le calcul exact suit la notice."], ["La cavitation d'une pompe apparaît quand :", ["La pression d'aspiration est trop basse", "Le débit est trop faible", "La HMT est trop basse", "L'eau est trop froide"], 0, "L'eau se vaporise à l'entrée de la roue. Le NPSH disponible doit dépasser le NPSH requis."], ["Le flow switch d'un groupe d'eau glacée sert à :", ["Mesurer la température", "Arrêter le groupe si le débit d'eau est insuffisant", "Régler la HP", "Purger l'air"], 1, "Sans débit, l'évaporateur risque de geler et d'éclater."], ["Ajouter du glycol augmente la viscosité et les pertes de charge.", ["Vrai", "Faux"], 0, "Il faut souvent revoir la pompe."], ["Ajouter du glycol améliore l'échange thermique.", ["Vrai", "Faux"], 1, "Il le dégrade : moins bonne capacité thermique, échange plus faible."], ["Deux pompes identiques en parallèle augmentent surtout :", ["La HMT", "Le débit", "La température", "La pression statique"], 1, "En série, c'est la hauteur (HMT) qui augmente."], ["Une bouteille casse-pression sert à :", ["Stocker du fluide frigorigène", "Découpler hydrauliquement le circuit primaire du secondaire", "Purger l'air", "Remplacer le vase d'expansion"], 1, "Chaque pompe travaille sans perturber l'autre."], ["Coupures antigel répétées sur un évaporateur à eau. On vérifie d'abord :", ["La HP", "Le débit d'eau et la consigne de sortie d'eau", "Le pressostat d'huile", "Le condenseur"], 1, "Un débit trop faible fait chuter la température de l'eau dans l'échangeur."]]], ["Régulation P, PI, PID", [["Un régulateur proportionnel seul laisse en général :", ["Aucun écart", "Un écart permanent (offset)", "Des oscillations obligatoires", "Une sortie bloquée"], 1, "L'offset dépend de la charge et de la bande proportionnelle."], ["L'action intégrale sert à :", ["Accélérer la réponse", "Supprimer l'écart permanent", "Filtrer le bruit", "Limiter la sortie"], 1, "Elle cumule l'écart dans le temps jusqu'à l'annuler."], ["Une bande proportionnelle trop étroite donne plutôt :", ["Une régulation molle", "Une instabilité, la sortie qui pompe", "Un offset plus grand", "Rien de particulier"], 1, "Le régulateur réagit trop fort à de petits écarts."], ["Un temps d'intégration trop court peut faire osciller la régulation.", ["Vrai", "Faux"], 0, "L'intégrale corrige trop vite et dépasse la consigne."], ["L'action dérivée réagit à :", ["La valeur de l'écart", "La vitesse de variation de l'écart", "Le cumul de l'écart", "La consigne seule"], 1, "Elle anticipe les variations rapides."], ["Un régulateur tout-ou-rien sans différentiel ferait battre le relais en permanence.", ["Vrai", "Faux"], 0, "Le différentiel (hystérésis) évite les commutations rapides."], ["En froid, une régulation dont la sortie augmente quand la température monte est à action :", ["Directe", "Inverse", "Dérivée", "Nulle"], 0, "Plus il fait chaud, plus on demande de froid."], ["Un convertisseur analogique-numérique :", ["Transforme un signal continu en valeur numérique", "Amplifie un signal", "Alimente une sonde", "Redresse le courant"], 0, "C'est ce que fait l'entrée d'un régulateur numérique."]]], ["Réglementation et fluides", [["Toute intervention sur le fluide se trace sur une fiche d'intervention.", ["Vrai", "Faux"], 0, "Quantités chargées et récupérées, contrôle d'étanchéité, intervenant."], ["Le dégazage volontaire d'un fluide frigorigène est autorisé pour une petite quantité.", ["Vrai", "Faux"], 1, "Il est interdit. On récupère toujours."], ["Le PRG du CO₂ vaut :", ["0", "1", "675", "3 922"], 1, "C'est la référence : les autres fluides sont comparés au CO₂."], ["Le R32 est classé :", ["A1", "A2L", "B2", "A3"], 1, "Faible toxicité, légèrement inflammable."], ["Un remplacement « drop-in » :", ["Demande de changer compresseur et huile", "Se fait sans changer les organes principaux", "Est interdit", "Ne concerne que le CO₂"], 1, "Le retrofit, lui, demande des modifications (huile, détendeur, joints...)."], ["La méthode des 3 vides intercale de l'azote sec entre les tirages au vide.", ["Vrai", "Faux"], 0, "L'azote entraîne l'humidité et accélère le séchage."], ["Une bouteille qui givre pendant une charge en vapeur, c'est normal.", ["Vrai", "Faux"], 0, "Le liquide s'y vaporise et se refroidit : la pression baisse et le débit ralentit."], ["Pour un mélange zéotrope, on peut charger en vapeur si on va doucement.", ["Vrai", "Faux"], 1, "En phase liquide uniquement, sinon la composition change."]]]]);
+let qs=0,qt=0,qo=[],qi=0,qth=-1;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+const LV=[0,0,0,1,1,1,1,2,0,1,0,1,2,1,0,2,2,0],LN=['MDF','TIFCC','Avancé'],LD=['Monteur dépanneur frigoriste : les bases','Technicien froid commercial et clim','Pour aller plus loin'];
+let qlv=-1,qlab='';
+const hist=()=>{try{return JSON.parse(localStorage.getItem('cf_hist')||'[]')}catch(e){return[]}};
+const save=h=>{try{localStorage.setItem('cf_hist',JSON.stringify(h.slice(-200)))}catch(e){}};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function prog(lv){
+ const h=hist().filter(x=>lv<0||x.lv===lv);
+ if(!h.length)return '<p class="why">Pas encore de session'+(lv<0?'':' à ce niveau')+'.</p>';
+ const n=h.map(x=>x.note),last=n.slice(-5),prev=n.slice(-10,-5);
+ const d=prev.length?avg(last)-avg(prev):null;
+ return '<div class="prog"><div><span>Sessions</span><b>'+h.length+'</b></div><div><span>Moyenne récente</span><b>'+avg(last).toFixed(1).replace('.',',')+' / 20</b></div><div><span>Indice de progression</span><b class="'+(d===null?'':d>=0?'ok':'ko')+'">'+(d===null?'dès 6 sessions':(d>=0?'+':'')+d.toFixed(1).replace('.',',')+' pt')+'</b></div></div><div class="spark">'+h.slice(-12).map(x=>'<i title="'+esc(x.lab)+' : '+x.note+'/20" style="height:'+Math.max(4,x.note*5)+'%" class="'+(x.note>=10?'':'low')+'"></i>').join('')+'</div><p class="cnt">Vos 12 dernières notes. L\'indice compare la moyenne des 5 dernières sessions aux 5 d\'avant. Gardé sur cet appareil.</p>';
+}
+const qst=()=>{try{return JSON.parse(localStorage.getItem('cf_q')||'{}')}catch(e){return{}}};
+const qsave=o=>{try{localStorage.setItem('cf_q',JSON.stringify(o))}catch(e){}};
+const qkey=q=>q[0].slice(0,60);
+function mark(q,g){const o=qst(),k=qkey(q),r=o[k]||[0,0];r[g?0:1]++;o[k]=r;qsave(o)}
+function weight(q){const r=qst()[qkey(q)];if(!r)return 3;const [ok,ko]=r;return Math.max(.3,1+ko*2-ok)}
+function adaptive(list){const pool=list.map(q=>({q,w:weight(q)*Math.random()}));pool.sort((a,b)=>b.w-a.w);return pool.slice(0,20).map(x=>x.q)}
+function topicScore(i){const o=qst();let ok=0,ko=0,seen=0;TH[i][1].forEach(q=>{const r=o[qkey(q)];if(r){ok+=r[0];ko+=r[1];seen++}});return {seen,rate:ok+ko?ok/(ok+ko):null}}
+function advice(l){
+ const h=hist().filter(x=>x.lv===l).map(x=>x.note).slice(-3);
+ const ids=TH.map((t,i)=>i).filter(i=>LV[i]===l);
+ const sc=ids.map(i=>({i,...topicScore(i)}));
+ const weak=sc.filter(x=>x.rate!==null&&x.rate<.6).sort((a,b)=>a.rate-b.rate)[0];
+ const unseen=sc.find(x=>!x.seen);
+ let t=[];
+ if(h.length>=3&&avg(h)>=14&&l<2)t.push('Vous êtes prêt pour le niveau '+LN[l+1]+' : moyenne de '+avg(h).toFixed(1).replace('.',',')+' sur vos 3 dernières sessions.');
+ if(h.length>=3&&avg(h)<8&&l>0)t.push('Moyenne basse ici : un passage par le niveau '+LN[l-1]+' peut aider.');
+ if(weak)t.push('Thème à travailler : '+TH[weak.i][0]+' ('+Math.round(weak.rate*100)+' % de bonnes réponses).');
+ else if(unseen)t.push('Thème jamais fait : '+TH[unseen.i][0]+'.');
+ return {t,weak,unseen,sc};
+}
+function menu(){
+ qth=-1;qlv=-1;$('qnext').hidden=true;$('qscore').hidden=true;
+ $('qc').innerHTML='<p class="who">QCM</p><h2>Choisissez votre niveau</h2><div class="opts">'+LN.map((l,i)=>{const c=TH.filter((t,j)=>LV[j]===i).reduce((a,t)=>a+t[1].length,0);return '<button class="opt" data-l="'+i+'">'+l+' <span class="cnt">'+LD[i]+' · '+c+' questions</span></button>'}).join('')+'</div>'+(()=>{const h=hist();if(!h.length)return '<p class="tip">Première fois ? Commencez par MDF.</p>';const l=h[h.length-1].lv,a=advice(l);return a.t.length?'<p class="tip">'+a.t.map(esc).join('<br>')+'</p>':''})()+'<h3>Votre progression</h3>'+prog(-1);
+ $('qc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>themes(+b.dataset.l));
+}
+function start(qs_,lab){qo=shuf(qs_).slice(0,20);qi=0;qs=0;qt=0;qlab=lab;$('qscore').textContent='Score : 0 / 0';$('qscore').hidden=false;$('qnext').hidden=false;ask()}
+function themes(l){
+ qlv=l;$('qnext').hidden=true;$('qscore').hidden=true;
+ const ids=TH.map((t,i)=>i).filter(i=>LV[i]===l),all=ids.flatMap(i=>TH[i][1]);
+ $('qc').innerHTML='<p class="who">Niveau '+LN[l]+'</p><h2>Choisissez un thème</h2>'+(()=>{const a=advice(l);return a.t.length?'<p class="tip">'+a.t.map(esc).join('<br>')+'</p>':''})()+'<div class="opts"><button class="opt rec" data-i="-2">Session adaptée '+LN[l]+' <span class="cnt">20 questions : d\'abord celles ratées et jamais vues</span></button><button class="opt" data-i="-1">Tout le niveau '+LN[l]+' <span class="cnt">20 questions au hasard parmi '+all.length+'</span></button>'+ids.map(i=>{const t=topicScore(i);return '<button class="opt" data-i="'+i+'">'+esc(TH[i][0])+' <span class="cnt">'+TH[i][1].length+' questions'+(t.rate===null?' · pas encore fait':' · '+Math.round(t.rate*100)+' % de réussite')+'</span></button>'}).join('')+'</div><h3>Progression '+LN[l]+'</h3>'+prog(l);
+ $('qc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;qth=i;if(i===-2){qth=-1;qo=adaptive(all);qi=0;qs=0;qt=0;qlab='Session adaptée';$('qscore').textContent='Score : 0 / 0';$('qscore').hidden=false;$('qnext').hidden=false;ask();return}if(i<0)start(all,'Tout '+LN[l]);else start(TH[i][1],TH[i][0])});
+}
+function finish(){
+ const note=Math.round(qs/qt*20*10)/10;
+ const h=hist();h.push({d:Date.now(),lv:qlv,lab:qlab,s:qs,t:qt,note});save(h);
+ const m=note>=16?'Très solide.':note>=12?'Bien. Relancez pour consolider.':note>=10?'Juste. Revoyez les explications et relancez.':'À retravailler : relancez ce thème, les questions changent d\'ordre.';
+ $('qc').innerHTML='<p class="who">'+esc(qlab)+' · '+LN[qlv]+'</p><p class="big">'+String(note).replace('.',',')+' / 20</p><p class="why">'+qs+' bonnes réponses sur '+qt+'. '+m+'</p>'+(()=>{const a=advice(qlv);return a.t.length?'<p class="tip">'+a.t.map(esc).join('<br>')+'</p>':''})()+'<h3>Progression '+LN[qlv]+'</h3>'+prog(qlv)+'<div class="bar"><button id="again">Relancer</button><button class="sec" id="otherth">Autre thème</button></div>';
+ $('qnext').hidden=true;
+ $('again').onclick=()=>{if(qlab==='Session adaptée'){qo=adaptive(TH.map((t,i)=>i).filter(i=>LV[i]===qlv).flatMap(i=>TH[i][1]));qi=0;qs=0;qt=0;$('qscore').textContent='Score : 0 / 0';$('qscore').hidden=false;$('qnext').hidden=false;ask();return}if(qth<0)start(TH.map((t,i)=>i).filter(i=>LV[i]===qlv).flatMap(i=>TH[i][1]),qlab);else start(TH[qth][1],qlab)};
+ $('otherth').onclick=()=>themes(qlv);
+}
+function ask(){
+ if(qi>=qo.length){finish();return}
+ const q=qo[qi++];
+ $('qc').innerHTML='<p class="who">'+esc(qlab)+' · '+qi+' / '+qo.length+'</p><h2>'+esc(q[0])+'</h2><div class="opts'+(q[1].length===2&&q[1][0]==='Vrai'?' vf':'')+'">'+q[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div><div id="qfb"></div>';
+ let done=0;
+ $('qc').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(done)return;done=1;
+  const g=+b.dataset.i===q[2];qt++;if(g)qs++;mark(q,g);
+  $('qscore').textContent='Score : '+qs+' / '+qt;
+  b.classList.add(g?'good':'bad');
+  $('qc').querySelectorAll('.opt')[q[2]].classList.add('good');
+  $('qfb').innerHTML='<h3 class="'+(g?'ok':'ko')+'">'+(g?'Exact.':'Pas tout à fait.')+'</h3><p>'+esc(q[3])+'</p>';
+  $('qfb').scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+}
+$('qnext').onclick=ask;$('qmenu').onclick=()=>qlv<0?menu():themes(qlv);
+
+const tab=n=>{['dep','sch','qcm','dim'].forEach((id,i)=>$(id).hidden=i!==n);['tDep','tSch','tQcm','tDim'].forEach((id,i)=>$(id).classList.toggle('on',i===n));if(n===1&&!cur)pick();if(n===2&&qth<0)menu()};
+$('tDep').onclick=()=>tab(0);$('tSch').onclick=()=>tab(1);$('tQcm').onclick=()=>tab(2);$('tDim').onclick=()=>tab(3);
+const F=[
+['Chambre',[['L','Longueur','m',4],['W','Largeur','m',3],['H','Hauteur','m',2.5],['Ti','Température chambre','°C',2],['Te','Température extérieure de calcul','°C',30],['e','Épaisseur isolant','mm',80],['lam','λ isolant','W/m·K',0.022]]],
+['Produits',[['m','Masse entrée par jour','kg',300],['Tp','Température d\'entrée','°C',12],['c1','Chaleur massique avant congélation','kJ/kg·K',3.5],['Tc','Température de congélation','°C',-2],['Lat','Chaleur latente (congélation)','kJ/kg',250],['c2','Chaleur massique après congélation','kJ/kg·K',1.8]]],
+['Apports internes',[['Pl','Éclairage','W',100],['hl','Éclairage allumé','h/jour',4],['Pv','Ventilateurs évaporateur','W',120],['np','Personnes','nb',1],['hp','Présence','h/jour',1],['Pd','Résistances de dégivrage','W',0],['hd','Dégivrage','h/jour',0]]],
+['Réglages',[['air','Renouvellement d\'air et portes (estimation)','% des parois + produits',15],['tcp','Temps de marche compresseur','h/jour',16],['mg','Marge','%',10],['dt1','DT1 (chambre − évaporation)','K',7],['dtk','Condensation − air extérieur','K',12]]]];
+$('dimf').innerHTML=F.map(g=>'<fieldset><legend>'+g[0]+'</legend>'+g[1].map(f=>'<label for="d_'+f[0]+'">'+esc(f[1])+' <span>'+esc(f[2])+'</span></label><input id="d_'+f[0]+'" type="number" inputmode="decimal" step="any" value="'+f[3]+'">').join('')+'</fieldset>').join('');
+const n=k=>parseFloat($('d_'+k).value.replace(',','.'))||0;
+const fmt=(x,d=0)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+function calc(){
+ const L=n('L'),W=n('W'),H=n('H'),Ti=n('Ti'),Te=n('Te');
+ const K=n('e')>0?n('lam')/(n('e')/1000):0,S=2*(L*W+L*H+W*H),dT=Te-Ti;
+ const Qpar=K*S*dT*86400/1000;
+ let Qpro;const m=n('m'),Tp=n('Tp'),Tc=n('Tc');
+ if(Ti<Tc&&Tp>Tc)Qpro=m*(n('c1')*(Tp-Tc)+n('Lat')+n('c2')*(Tc-Ti));
+ else if(Ti<Tc)Qpro=m*n('c2')*(Tp-Ti);
+ else Qpro=m*n('c1')*Math.max(0,Tp-Ti);
+ const pers=272-6*Ti;
+ const Qint=(n('Pl')*n('hl')+n('Pv')*24+n('np')*pers*n('hp')+n('Pd')*n('hd'))*3.6;
+ const Qair=(Qpar+Qpro)*n('air')/100;
+ const Q=Qpar+Qpro+Qint+Qair,tcp=n('tcp')||16;
+ const P0=Q/(tcp*3600),Pi=P0*(1+n('mg')/100);
+ const T0=Ti-n('dt1'),Tk=Te+n('dtk');
+ const rows=[['Parois',Qpar],['Produits',Qpro],['Apports internes',Qint],['Air et portes',Qair]];
+ $('dimr').innerHTML='<p class="who">Puissance frigorifique à installer</p><p class="big">'+fmt(Pi,1)+' kW</p><p class="why">à '+fmt(T0)+' °C d\'évaporation et '+fmt(Tk)+' °C de condensation. Sans marge : '+fmt(P0,1)+' kW.</p>'+
+ '<div class="bars">'+rows.map(r=>'<div class="brow"><span>'+r[0]+'</span><div class="btrack"><i style="width:'+(Q>0?Math.max(0,r[1]/Q*100):0)+'%"></i></div><b>'+fmt(r[1])+' kJ</b></div>').join('')+'</div>'+
+ '<table class="kv"><tr><td>Coefficient K</td><td>'+fmt(K,3)+' W/m²·K</td></tr><tr><td>Surface des parois</td><td>'+fmt(S,1)+' m²</td></tr><tr><td>Volume</td><td>'+fmt(L*W*H,1)+' m³</td></tr><tr><td>Total sur 24 h</td><td>'+fmt(Q)+' kJ</td></tr><tr><td>Chaleur par personne</td><td>'+fmt(pers)+' W</td></tr><tr><td>Condenseur, à évacuer</td><td>environ '+fmt(Pi*1.3,1)+' kW</td></tr></table>'+
+ '<h3>Pour le choix des composants</h3><ul><li>Évaporateur : '+fmt(Pi,1)+' kW à T0 '+fmt(T0)+' °C, DT1 '+fmt(n('dt1'))+' K'+(Ti<0?', pas d\'ailettes large pour le givre':'')+'.</li><li>Compresseur : couvrir '+fmt(Pi,1)+' kW au régime '+fmt(T0)+' / '+fmt(Tk)+' °C.</li><li>Condenseur : Φ0 + puissance absorbée. L\'estimation de 1,3 × Φ0 est à remplacer par la vraie puissance absorbée du compresseur choisi.</li><li>Détendeur : au fluide, à la puissance et à 5 K de sous-refroidissement, sans le surdimensionner.</li><li>Réglages visés : surchauffe 4 à 7 K, sous-refroidissement 5 K.</li></ul>';
+}
+$('dimf').addEventListener('input',calc);
+$('dimpos').onclick=()=>{[['Ti',2],['tcp',16],['m',300],['Tp',12],['Pd',0],['hd',0],['dt1',7]].forEach(x=>$('d_'+x[0]).value=x[1]);calc()};
+$('dimneg').onclick=()=>{[['Ti',-20],['tcp',18],['m',150],['Tp',5],['Pd',2000],['hd',2],['dt1',6]].forEach(x=>$('d_'+x[0]).value=x[1]);calc()};
+calc();
+
+$('back').onclick=()=>{if(path.length>1){path.pop();show()}};
+$('reset').onclick=()=>{path=[{id:'start',a:null}];show()};
+show();
+}
+</script>
+
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
